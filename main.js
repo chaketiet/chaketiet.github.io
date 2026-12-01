@@ -6,8 +6,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img = (p, small) => `${p}${small ? '-s' : ''}.webp`;
-const cover = w => w.imgs[w.cover][0];
+// the original photos also come in a smaller -s version; images uploaded through /admin have just one size
+const img = (p, small) => small && /^img\/[^/]+\/\d+\.webp$/.test(p) ? p.replace(/\.webp$/, '-s.webp') : p;
+const cover = w => w.cover;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const medium = w => w.medium.replace(/ · /g, ' / ');
 const arrow = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11 11 3M5 3h6v6"/></svg>';
@@ -170,8 +171,10 @@ ring.addEventListener('pointerleave', () => { R.hover = false; });
 stage.setAttribute('data-cursor', '拖动');
 
 /* ---------- featured: two views. film = drag the strip out of a canister; orig = the original pinned slider ---------- */
-const FEAT = ['decade','blind-faith','beyond-the-tank','standardized-identity','terra-lucida','what-was-taken'];
+// featured works are the ones given a 精选顺序 number in /admin, in that order
+const FEAT = W.filter(w => w.featured > 0).sort((a, b) => a.featured - b.featured).map(w => w.id);
 const FN = FEAT.length;
+$('.can-label em').textContent = `135 / ${FN} EXP`;
 const feat = $('.feat');
 const fview = 'film';
 
@@ -602,15 +605,32 @@ function fill(w) {
   if (w.more && !w.boards.length) links.push(`<a class="pill" href="${esc(w.more)}" target="_blank" rel="noopener">打开在线作品 ${arrow}</a>`);
   if (w.boards.length) links.push(`<button type="button" class="pill" data-to-boards>完整项目过程 ↓</button>`);
   C.links.innerHTML = links.join('');
-  const rest = w.imgs.filter((_, i) => i !== w.cover);
-  const out = [];
-  for (let i = 0; i < rest.length; i++) {
-    const [p, ar] = rest[i], nx = rest[i + 1];
-    if (ar < 0.95 && nx && nx[1] < 0.95) { out.push([p, ''], [nx[0], '']); i++; }
-    else if (ar >= 0.95 && nx && nx[1] >= 0.95 && rest.length - i > 2 && out.length % 3 === 1) { out.push([p, ''], [nx[0], '']); i++; }
-    else out.push([p, 'full']);
-  }
-  C.gal.innerHTML = out.map(([p, cl], i) => `<figure class="${cl}"><img src="${img(p)}" alt="${esc(w.title)} 图 ${i + 2}" loading="lazy" decoding="async"></figure>`).join('');
+  const rest = w.imgs;
+  const gallery = () => {
+    const out = [];
+    for (let i = 0; i < rest.length; i++) {
+      const [p, ar] = rest[i], nx = rest[i + 1];
+      if (ar < 0.95 && nx && nx[1] < 0.95) { out.push([p, ''], [nx[0], '']); i++; }
+      else if (ar >= 0.95 && nx && nx[1] >= 0.95 && rest.length - i > 2 && out.length % 3 === 1) { out.push([p, ''], [nx[0], '']); i++; }
+      else out.push([p, 'full']);
+    }
+    C.gal.innerHTML = out.map(([p, cl], i) => `<figure class="${cl}"><img src="${img(p)}" alt="${esc(w.title)} 图 ${i + 2}" loading="lazy" decoding="async"></figure>`).join('');
+  };
+  // newly uploaded photos have no stored proportions yet: measure them first, then lay out the gallery
+  const unknown = rest.filter(r => !(r[1] > 0));
+  if (unknown.length) {
+    C.gal.innerHTML = '';
+    Promise.all(unknown.map(r => new Promise(res => {
+      const im = new Image();
+      im.onload = () => { r[1] = im.naturalWidth / im.naturalHeight || 1.5; res(); };
+      im.onerror = () => { r[1] = 1.5; res(); };
+      im.src = img(r[0]);
+    }))).then(() => {
+      if (current !== w.id) return;
+      gallery();
+      $$('img', C.gal).forEach(i => RM ? i.classList.add('in') : io.observe(i));
+    });
+  } else gallery();
   C.boards.innerHTML = w.boards.length ? `<div class="bd-head"><h3>完整项目过程</h3><p>从研究、构思到制作的完整过程，共 ${w.boards.length} 页。点击任意一页放大查看。</p></div>` +
     w.boards.map(([p], i) => `<button type="button" class="bd" data-src="${img(p)}" aria-label="放大第 ${i + 1} 页"><img src="${img(p)}" alt="${esc(w.title)} 过程第 ${i + 1} 页" loading="lazy" decoding="async"></button>`).join('') : '';
   $$('img', C.gal).concat($$('.bd img', C.boards)).forEach(i => RM ? i.classList.add('in') : io.observe(i));

@@ -1,0 +1,205 @@
+# 作品集后台设置。一般不需要改这个文件。
+backend:
+  name: github
+  repo: chaketiet/chaketiet.github.io
+  branch: main
+
+# 网站所有图片都在 img 文件夹里；后台新上传的图片放在 img/uploads
+media_folder: img
+public_folder: /img
+
+# 上传的照片自动转成 WebP 并缩小到最长边 2800 像素，网站打开更快
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2800
+        height: 2800
+
+collections:
+  - name: works
+    label: 作品
+    editor:
+      preview: false
+    files:
+      - name: works
+        label: 全部作品
+        file: content/works.json
+        fields:
+          - name: works
+            label: 作品列表
+            label_singular: 作品
+            widget: list
+            collapsed: true
+            summary: "{{title}}（{{year}}，{{cat}}）"
+            thumbnail: cover
+            hint: 拖动可以调整顺序。这个顺序决定“下一个项目”的顺序；首页照片圈会随机挑最多 18 个作品。
+            fields:
+              - name: id
+                label: 网址名
+                widget: string
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用英文小写字母、数字和连字符，例如 my-new-project']
+                hint: 作品的网址代号，例如 my-new-project。只能用英文小写字母、数字和连字符，不能和别的作品重复。建好之后最好不要再改，不然以前分享出去的链接会失效。
+              - name: title
+                label: 作品名
+                widget: string
+                hint: 建议 20 个字符以内，太长在书脊上会被缩小。
+              - name: cat
+                label: 类别
+                widget: string
+                hint: 现有类别：交互设计、摄影、版画、跨媒介项目、雕塑、公共艺术。要写得一模一样才会归到同一个筛选按钮里；写一个新词就会多出一个新的筛选按钮。
+              - name: year
+                label: 年份
+                widget: string
+                pattern: ['^\d{4}$', '请填四位数年份，例如 2026']
+                hint: 例如 2026
+              - name: date
+                label: 时间
+                widget: string
+                hint: 例如 2026.03 或 2026.03–05。列表视图按这个时间从新到旧排。
+              - name: medium
+                label: 媒介
+                widget: string
+                hint: 用“ · ”（空格、中间点、空格）分隔，例如 综合媒材 · 互动装置
+              - name: size
+                label: 尺寸
+                widget: string
+                required: false
+                hint: 可以不填，例如 50 × 37 × 2 英寸
+              - name: desc
+                label: 简介
+                widget: text
+                hint: 建议 60 到 130 个字，和现在的作品差不多长，排版最好看。
+              - name: cover
+                label: 封面图
+                widget: image
+                media_folder: /img/uploads
+                public_folder: /img/uploads
+                hint: 首页照片圈、精选胶片、唱片架和作品页顶部大图都用这张。建议用横图或方图，长边至少 1800 像素。
+              - name: images
+                label: 作品图片
+                widget: image
+                multiple: true
+                required: false
+                media_folder: /img/uploads
+                public_folder: /img/uploads
+                hint: 作品页里封面下面的图片，可以一次选多张，拖动调整顺序。不要再放封面图。竖图会自动两张并排。
+              - name: boards
+                label: 完整项目过程
+                widget: image
+                multiple: true
+                required: false
+                media_folder: /img/uploads
+                public_folder: /img/uploads
+                hint: 可以不填。放了之后作品页底部会多一个“完整项目过程”，可以点开放大看，适合放过程排版页。
+              - name: video
+                label: 影像链接
+                widget: string
+                required: false
+                hint: 可以不填。填 YouTube 或 Vimeo 网址，作品页会多一个“观看影像”按钮。
+              - name: more
+                label: 在线作品链接
+                widget: string
+                required: false
+                hint: 可以不填。没有“完整项目过程”时，作品页会显示“打开在线作品”按钮。
+              - name: featured
+                label: 精选顺序
+                widget: number
+                value_type: int
+                min: 1
+                max: 12
+                required: false
+                hint: 想放进“精选项目”胶片就填数字，1 排第一，以此类推；不放就空着。现在是 6 个，建议保持 6 个。
+
+  - name: pages
+    label: 网站文字
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: 首页和关于我
+        file: content/site.json
+        fields:
+          - name: heroIntro
+            label: 首页左下角介绍
+            widget: text
+            hint: 建议 70 字以内。
+          - name: featuredIntro
+            label: 精选项目说明
+            widget: text
+            hint: 显示在“精选项目”标题右边，只有一行，建议 50 字以内。
+          - name: statement
+            label: 创作理念
+            widget: text
+            hint: 建议 100 字左右。
+          - name: indexIntro
+            label: 全部作品说明
+            widget: string
+          - name: aboutIntro
+            label: 关于我
+            widget: text
+            hint: “关于我”标题下面的一段话，建议 120 字以内。
+          - name: skills
+            label: 能力
+            label_singular: 能力
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: 标题, widget: string }
+              - { name: text, label: 内容, widget: string, hint: 用顿号分隔，例如 Photoshop、Illustrator }
+          - name: interests
+            label: 我关心的
+            label_singular: 一项
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: 标题, widget: string, hint: 两个字最整齐，例如 摄影 }
+              - { name: text, label: 说明, widget: string }
+          - name: jobs
+            label: 经历
+            label_singular: 经历
+            widget: list
+            summary: "{{org}}"
+            hint: 拖动调整顺序，最新的放最上面。
+            fields:
+              - { name: date, label: 时间, widget: string, hint: 例如 2025.05 – 2025.07 }
+              - { name: org, label: 单位, widget: string }
+              - { name: role, label: 职位, widget: string, required: false }
+              - name: points
+                label: 工作内容
+                label_singular: 一条
+                widget: list
+                required: false
+                field: { name: point, label: 内容, widget: string }
+          - name: education
+            label: 教育
+            label_singular: 教育经历
+            widget: list
+            summary: "{{school}}"
+            fields:
+              - { name: date, label: 时间, widget: string, hint: 例如 2026.05 毕业 }
+              - { name: school, label: 学校, widget: string }
+              - { name: detail, label: 专业和学位, widget: string, required: false }
+          - name: contactPrompt
+            label: 联系区标题
+            widget: string
+          - name: email
+            label: 邮箱
+            widget: string
+          - name: phone
+            label: 电话
+            widget: string
+            hint: 例如 +1 718 508 2486
+          - name: location
+            label: 所在地
+            widget: string
+            hint: 旁边的时钟固定显示纽约时间。
+          - name: cv
+            label: 简历 PDF
+            widget: file
+            media_folder: /files
+            public_folder: /files
+            accept: application/pdf
+            hint: 上传新的简历会替换网站上所有“简历”和“下载简历”的链接。
