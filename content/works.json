@@ -9,23 +9,24 @@
       "medium": "综合媒材 · 互动装置",
       "size": "50 × 37 × 2 英寸",
       "desc": "DeCade 是一件互动装置，把“插上”与“拔下”这个动作同时变成机制与隐喻，唤起逐渐消逝的街机厅与脆弱记忆的梦境感。7×7 的插座矩阵构成一个超现实的阵列，里面没有机器，只留下机器里残存的角色。每一次连接都会触发回应，把玩家一步步拉进一个拒绝终结的怀旧循环。",
-      "cover": "/img/decade/3.webp",
+      "cover": "/img/decade/1.webp",
       "images": [
         "/img/decade/1.webp",
+        "/img/decade/3.webp",
         "/img/decade/2.webp",
         "/img/decade/4.webp",
         "/img/decade/5.webp",
         "/img/decade/6.webp",
         "/img/decade/7.webp"
       ],
-      "video": "",
-      "more": "https://hanx253.github.io/Works/d.html",
       "boards": [
         "/img/decade/boards/1.webp",
         "/img/decade/boards/2.webp",
         "/img/decade/boards/3.webp",
         "/img/decade/boards/4.webp"
       ],
+      "video": "",
+      "more": "",
       "featured": 1
     },
     {
@@ -37,7 +38,7 @@
       "medium": "综合媒材 · 互动装置",
       "size": "40 × 25 × 25 英寸",
       "desc": "参与者抽取一个动作，完成表演，然后获得一个“答案”作为回报。Blind Faith 把不确定、表演与奖励编织成一场仪式，映照消费文化如何把寻常物件抬升为欲望、价值与信仰的图腾。",
-      "cover": "/img/blind-faith/10.webp",
+      "cover": "/img/blind-faith/1-s.webp",
       "images": [
         "/img/blind-faith/1.webp",
         "/img/blind-faith/2.webp",
@@ -45,12 +46,10 @@
         "/img/blind-faith/4.webp",
         "/img/blind-faith/5.webp",
         "/img/blind-faith/6.webp",
-        "/img/blind-faith/7.webp",
+        "/img/blind-faith/10.webp",
         "/img/blind-faith/8.webp",
         "/img/blind-faith/9.webp"
       ],
-      "video": "https://vimeo.com/1141752534?share=copy&fl=sv&fe=ci",
-      "more": "https://hanx253.github.io/Works/bf.html",
       "boards": [
         "/img/blind-faith/boards/1.webp",
         "/img/blind-faith/boards/2.webp",
@@ -59,6 +58,8 @@
         "/img/blind-faith/boards/5.webp",
         "/img/blind-faith/boards/6.webp"
       ],
+      "video": "https://vimeo.com/1141752534?share=copy&fl=sv&fe=ci",
+      "more": "",
       "featured": 2
     },
     {
@@ -77,9 +78,10 @@
         "/img/ripple/4.webp",
         "/img/ripple/5.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "quest",
@@ -90,16 +92,18 @@
       "medium": "Unity · 游戏设计",
       "size": "",
       "desc": "一款像素风游戏。故事发生在一个被一分为二的宇宙中，玩家收集徽章与剧本碎片，化解两股力量之间的冲突。",
-      "cover": "/img/quest/4.webp",
+      "cover": "/img/quest/1.webp",
       "images": [
         "/img/quest/1.webp",
         "/img/quest/2.webp",
         "/img/quest/3.webp",
+        "/img/quest/4.webp",
         "/img/quest/5.webp"
       ],
+      "boards": [],
       "video": "",
-      "more": "https://hanx253.github.io/Quest/",
-      "boards": []
+      "more": "",
+      "featured": null
     },
     {
       "id": "unboxing-data",
@@ -110,14 +114,16 @@
       "medium": "网页设计 · 数据叙事",
       "size": "",
       "desc": "一个概念性数字项目，从个人到全球的不同尺度拆解数据痕迹与数字身份，邀请用户反思被中介的信息如何塑造我们的经验、身份与感知。",
-      "cover": "/img/unboxing-data/3.webp",
+      "cover": "/img/unboxing-data/1.webp",
       "images": [
         "/img/unboxing-data/1.webp",
-        "/img/unboxing-data/2.webp"
+        "/img/unboxing-data/2.webp",
+        "/img/unboxing-data/3.webp"
       ],
+      "boards": [],
       "video": "",
-      "more": "https://hanx253.github.io/UnboxingData/",
-      "boards": []
+      "more": "",
+      "featured": null
     },
     {
       "id": "what-was-taken",
@@ -128,15 +134,14 @@
       "medium": "Unity · 游戏设计",
       "size": "",
       "desc": "每一关都把你置于一个不同的房间，每个房间都承载着自己的文化、故事与身份。你可以观察、旋转、点击房间里的物件：有些与环境浑然一体，有些却格格不入，悄悄打断了原本的文化叙事。",
-      "cover": "/img/what-was-taken/3.webp",
+      "cover": "/img/what-was-taken/1.webp",
       "images": [
         "/img/what-was-taken/1.webp",
         "/img/what-was-taken/2.webp",
+        "/img/what-was-taken/3.webp",
         "/img/what-was-taken/4.webp",
         "/img/what-was-taken/5.webp"
       ],
-      "video": "https://vimeo.com/1141787361?share=copy&fl=sv&fe=ci",
-      "more": "https://hanx253.github.io/Works/wwt.html",
       "boards": [
         "/img/what-was-taken/boards/1.webp",
         "/img/what-was-taken/boards/2.webp",
@@ -145,6 +150,8 @@
         "/img/what-was-taken/boards/5.webp",
         "/img/what-was-taken/boards/6.webp"
       ],
+      "video": "https://vimeo.com/1141787361?share=copy&fl=sv&fe=ci",
+      "more": "",
       "featured": 6
     },
     {
@@ -156,14 +163,15 @@
       "medium": "数码摄影 · 商业静物",
       "size": "6240 × 4160 px",
       "desc": "一次商业摄影实践：运用多种灯光工具与受控的棚拍方法，探索产品摄影中的质感、光泽与氛围。",
-      "cover": "/img/the-scent/1.webp",
+      "cover": "/img/the-scent/2.webp",
       "images": [
-        "/img/the-scent/2.webp",
+        "/img/the-scent/1.webp",
         "/img/the-scent/3.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "crimson",
@@ -180,9 +188,10 @@
         "/img/crimson/3.webp",
         "/img/crimson/4.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "outside-inside",
@@ -203,9 +212,10 @@
         "/img/outside-inside/7.webp",
         "/img/outside-inside/8.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "f-r-o-g",
@@ -221,9 +231,10 @@
         "/img/f-r-o-g/1.webp",
         "/img/f-r-o-g/2.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "fssst",
@@ -234,13 +245,15 @@
       "medium": "压印版画 · 纸本油墨",
       "size": "8 × 10 英寸",
       "desc": "探索声音、文字与图像之间的关系，把拟声词“Fssst”转译为可以触摸的视觉形态。",
-      "cover": "/img/fssst/2.webp",
+      "cover": "/img/fssst/1-s.webp",
       "images": [
+        "/img/fssst/2-s.webp",
         "/img/fssst/1.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "steelballrun",
@@ -254,11 +267,13 @@
       "cover": "/img/steelballrun/1.webp",
       "images": [
         "/img/steelballrun/2.webp",
-        "/img/steelballrun/3.webp"
+        "/img/steelballrun/3.webp",
+        "/img/steelballrun/1.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "public-installation",
@@ -276,9 +291,10 @@
         "/img/public-installation/4.webp",
         "/img/public-installation/5.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "the-structure",
@@ -294,9 +310,10 @@
         "/img/the-structure/2.webp",
         "/img/the-structure/3.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "low-poly-human-head",
@@ -313,9 +330,10 @@
         "/img/low-poly-human-head/3.webp",
         "/img/low-poly-human-head/4.webp"
       ],
+      "boards": [],
       "video": "",
       "more": "",
-      "boards": []
+      "featured": null
     },
     {
       "id": "terra-lucida",
@@ -326,17 +344,15 @@
       "medium": "研究型设计 · 3D 视觉",
       "size": "",
       "desc": "一个研究驱动的项目，关注气候变化引发的被迫迁徙，以及“气候难民”至今仍缺乏正式承认的现实。",
-      "cover": "/img/terra-lucida/3.webp",
+      "cover": "/img/terra-lucida/1.webp",
       "images": [
-        "/img/terra-lucida/1.webp",
+        "/img/terra-lucida/3.webp",
         "/img/terra-lucida/2.webp",
         "/img/terra-lucida/4.webp",
         "/img/terra-lucida/5.webp",
         "/img/terra-lucida/6.webp",
         "/img/terra-lucida/7.webp"
       ],
-      "video": "",
-      "more": "https://hanx253.github.io/Works/tl.html",
       "boards": [
         "/img/terra-lucida/boards/1.webp",
         "/img/terra-lucida/boards/2.webp",
@@ -352,6 +368,8 @@
         "/img/terra-lucida/boards/12.webp",
         "/img/terra-lucida/boards/13.webp"
       ],
+      "video": "",
+      "more": "https://hanx253.github.io/Works/tl.html",
       "featured": 5
     },
     {
@@ -363,15 +381,14 @@
       "medium": "综合媒材 · 角色设计",
       "size": "",
       "desc": "项目以虚拟角色设计与对“名画碎片”的象征性追寻，探讨现代个体如何与社会刻板印象互动。许多人抗拒被标签或文化期待定义，但寻求身份、认可与归属的过程，往往又把人带回社会早已认可的、可预期的模板之中。",
-      "cover": "/img/standardized-identity/2.webp",
+      "cover": "/img/standardized-identity/1.webp",
       "images": [
         "/img/standardized-identity/1.webp",
         "/img/standardized-identity/3.webp",
         "/img/standardized-identity/4.webp",
-        "/img/standardized-identity/5.webp"
+        "/img/standardized-identity/5.webp",
+        "/img/standardized-identity/2.webp"
       ],
-      "video": "https://youtu.be/klIf5wzLIjI",
-      "more": "https://hanx253.github.io/Works/si.html",
       "boards": [
         "/img/standardized-identity/boards/1.webp",
         "/img/standardized-identity/boards/2.webp",
@@ -380,6 +397,8 @@
         "/img/standardized-identity/boards/5.webp",
         "/img/standardized-identity/boards/6.webp"
       ],
+      "video": "https://youtu.be/klIf5wzLIjI",
+      "more": "https://hanx253.github.io/Works/si.html",
       "featured": 4
     },
     {
@@ -391,21 +410,22 @@
       "medium": "3D 建模与渲染 · 思辨设计",
       "size": "",
       "desc": "一个思辨性的水族馆体验，重新想象人类如何在不依赖圈养与表演的前提下与海洋生物建立联系。借助 3D 全息投影与交互界面，用数字相遇取代活体展览：保留惊奇，消除伤害。",
-      "cover": "/img/beyond-the-tank/2.webp",
+      "cover": "/img/beyond-the-tank/1.webp",
       "images": [
         "/img/beyond-the-tank/1.webp",
         "/img/beyond-the-tank/3.webp",
+        "/img/beyond-the-tank/2-s.webp",
         "/img/beyond-the-tank/4.webp",
         "/img/beyond-the-tank/5.webp",
         "/img/beyond-the-tank/6.webp"
       ],
-      "video": "",
-      "more": "https://hanx253.github.io/Works/btt.html",
       "boards": [
         "/img/beyond-the-tank/boards/1.webp",
         "/img/beyond-the-tank/boards/2.webp",
         "/img/beyond-the-tank/boards/3.webp"
       ],
+      "video": "",
+      "more": "https://hanx253.github.io/Works/btt.html",
       "featured": 3
     }
   ]
